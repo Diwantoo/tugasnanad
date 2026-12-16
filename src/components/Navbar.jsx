@@ -5,9 +5,9 @@ import movaLogoLight from '../assets/mova-logo-light.png';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'tentang', label: 'Tentang' },
-  { id: 'produk', label: 'Produk' },
-  { id: 'warna', label: 'Warna' },
+  { id: 'about', label: 'About' },
+  { id: 'product', label: 'Product' },
+  { id: 'colors', label: 'Colors' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -68,7 +68,7 @@ export default function Navbar({ onQuickExplode }) {
           <span>MOVA.ID</span>
         </a>
 
-        <nav className="nav-links" aria-label="Navigasi utama">
+        <nav className="nav-links" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
@@ -83,23 +83,23 @@ export default function Navbar({ onQuickExplode }) {
 
         <div className="nav-actions">
           <a
-            href="#produk"
+            href="#product"
             className="nav-icon-btn"
             aria-label="Exploded View"
             title="Exploded View"
             onClick={() => {
               onQuickExplode?.();
-              handleLinkClick('produk');
+              handleLinkClick('product');
             }}
           >
             <Layers size={19} />
           </a>
           <a
-            href="#warna"
+            href="#colors"
             className="nav-icon-btn"
-            aria-label="Pilih Warna & Order"
-            title="Pilih Warna & Order"
-            onClick={() => handleLinkClick('warna')}
+            aria-label="Choose Color & Order"
+            title="Choose Color & Order"
+            onClick={() => handleLinkClick('colors')}
           >
             <ShoppingBag size={19} />
           </a>
@@ -108,7 +108,7 @@ export default function Navbar({ onQuickExplode }) {
         <button
           type="button"
           className="mobile-menu-btn"
-          aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
@@ -128,10 +128,10 @@ export default function Navbar({ onQuickExplode }) {
           </a>
         ))}
         <a
-          href="#warna"
+          href="#colors"
           className="btn btn-primary"
           style={{ marginTop: 8 }}
-          onClick={() => handleLinkClick('warna')}
+          onClick={() => handleLinkClick('colors')}
         >
           <ShoppingBag size={16} />
           Order Now — Rp 299.000

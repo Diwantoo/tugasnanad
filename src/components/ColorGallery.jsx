@@ -21,19 +21,19 @@ export default function ColorGallery({
   };
 
   return (
-    <section id="warna" className="section">
+    <section id="colors" className="section">
       <div className="container">
         <div className="section-header">
           <span className="section-kicker">
             <Palette size={13} />
-            PILIHAN WARNA JAKET
+            COLORWAYS
           </span>
           <h2 className="section-title">
-            3 KARAKTER WARNA <span style={{ color: 'var(--accent)' }}>MOVA-01</span>
+            3 SIGNATURE COLORS OF <span style={{ color: 'var(--accent)' }}>MOVA</span>
           </h2>
           <p className="section-subtitle">
-            Pilih colorway favoritmu. Setiap varian warna sudah lengkap dengan tas serut MOVA
-            berwarna senada untuk gaya clean, praktis, dan siap dibawa ke mana saja.
+            Pick the colorway that fits your daily routine. Each jacket transforms effortlessly into
+            a matching minimalist backpack for everyday versatility.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export default function ColorGallery({
                   <img
                     key={activeJacket.image}
                     src={activeJacket.image}
-                    alt={`Jaket MOVA.ID warna ${activeJacket.name} beserta tas serut`}
+                    alt={`MOVA.ID jacket in ${activeJacket.name} with matching backpack`}
                     className="color-jacket-img"
                     onError={() => handleImageError(activeJacket.id)}
                   />
@@ -89,7 +89,7 @@ export default function ColorGallery({
               )}
             </div>
 
-            <div className="stage-color-switcher" role="radiogroup" aria-label="Pilih warna jaket cepat">
+            <div className="stage-color-switcher" role="radiogroup" aria-label="Quick jacket color selector">
               {JACKET_COLORS.map((color) => {
                 const isActive = color.id === activeJacket.id;
                 return (
@@ -154,7 +154,7 @@ export default function ColorGallery({
             {/* Color Swatches */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <span className="mono-tag">
-                PILIH WARNA: <strong style={{ color: 'var(--text)' }}>{activeJacket.name}</strong>
+                SELECT COLOR: <strong style={{ color: 'var(--text)' }}>{activeJacket.name}</strong>
               </span>
               <div className="swatch-grid">
                 {JACKET_COLORS.map((color) => {
@@ -187,10 +187,10 @@ export default function ColorGallery({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                 <span className="mono-tag">
-                  UKURAN: <strong style={{ color: 'var(--text)' }}>{selectedSize}</strong>
+                  SIZE: <strong style={{ color: 'var(--text)' }}>{selectedSize}</strong>
                 </span>
                 <span className="mono-tag">
-                  Dada {activeSizeObj.chest} • Panjang {activeSizeObj.length} • Lengan {activeSizeObj.sleeve}
+                  Chest {activeSizeObj.chest} • Length {activeSizeObj.length} • Sleeve {activeSizeObj.sleeve}
                 </span>
               </div>
               <div className="size-grid">
@@ -208,7 +208,7 @@ export default function ColorGallery({
             </div>
 
             <a href="#contact" className="btn btn-primary" style={{ width: '100%' }}>
-              Pesan Warna {activeJacket.name} ({selectedSize})
+              Order {activeJacket.name} ({selectedSize})
               <ArrowDownRight size={18} />
             </a>
           </div>

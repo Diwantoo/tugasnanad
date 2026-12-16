@@ -13,7 +13,7 @@ export const JACKET_COLORS = [
     image: '/images/jackets/obsidian-black.png',
     studioBg: '#f2f2f3',
     description:
-      'Hitam matte minimalis yang mudah bertransformasi menjadi backpack hitam serbaguna. Pas untuk rutinitas harian, kampus, hingga aktivitas outdoor.',
+      'Sleek matte black finish that effortlessly transforms into a versatile black backpack. Built for daily commuting, campus life, and outdoor adventures.',
     palette: {
       base: '#18191e',
       mid: '#252730',
@@ -33,7 +33,7 @@ export const JACKET_COLORS = [
     image: '/images/jackets/arctic-white.png',
     studioBg: '#f4f4f6',
     description:
-      'Putih bersih beraksen resleting & stopper hood hitam matte yang dapat diubah menjadi backpack clean-look untuk gaya modern sehari-hari.',
+      'Crisp pure white paired with matte black zippers and hood cord-locks, converting into a clean minimalist backpack for modern everyday styling.',
     palette: {
       base: '#e7e9ef',
       mid: '#d5d9e2',
@@ -53,7 +53,7 @@ export const JACKET_COLORS = [
     image: '/images/jackets/sand-cream.png',
     studioBg: '#f1eee8',
     description:
-      'Nuansa beige-cream hangat yang effortless dan bisa diubah menjadi backpack senada. Ideal untuk perjalanan, gaya kasual, maupun petualangan outdoor.',
+      'Warm earthy beige-cream tone that transforms into a matching drawstring backpack. Ideal for travel, casual layering, and weekend escapes.',
     palette: {
       base: '#dfd7c7',
       mid: '#cfc5b2',

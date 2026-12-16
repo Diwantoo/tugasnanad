@@ -8,7 +8,7 @@ export default function Hero() {
     <section id="home" className="hero-banner">
       <img
         src={heroJacketsImg}
-        alt="Koleksi 3 warna MOVA 2-in-1 Convertible Jacket"
+        alt="MOVA 2-in-1 Convertible Jacket in three colorways"
         className="hero-hd-bg"
       />
       <div className="hero-banner-overlay" aria-hidden="true" />
@@ -31,7 +31,7 @@ export default function Hero() {
             <span className="floating-contact-value">{CONTACT_INFO.email}</span>
           </a>
 
-          <a href="#warna" className="floating-order-btn">
+          <a href="#colors" className="floating-order-btn">
             ORDER NOW
           </a>
 

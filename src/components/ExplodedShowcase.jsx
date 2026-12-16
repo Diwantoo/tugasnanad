@@ -119,19 +119,19 @@ export default function ExplodedShowcase({
   const explodePercent = Math.round(explodeAmount * 100);
 
   return (
-    <section id="produk" ref={sectionRef} className="section">
+    <section id="product" ref={sectionRef} className="section">
       <div className="container">
         <div className="section-header">
           <span className="section-kicker">
             <Layers size={13} />
-            PENJELASAN PRODUK // 3D EXPLODED ARCHITECTURE
+            PRODUCT OVERVIEW // 3D EXPLODED ARCHITECTURE
           </span>
           <h2 className="section-title">
-            5 LAPISAN TEKNOLOGI <span style={{ color: 'var(--accent)' }}>MOVA</span>
+            5 SIGNATURE LAYERS OF <span style={{ color: 'var(--accent)' }}>MOVA</span>
           </h2>
           <p className="section-subtitle">
-            Setiap jaket MOVA-01 dirakit dari lima lapisan fungsional yang bekerja sinergis.
-            Geser slider atau klik tiap lapisan di model 3D untuk melihat struktur internalnya.
+            Every MOVA jacket is engineered with five functional layers working in harmony.
+            Drag to rotate, slide to separate, or click any layer on the 3D stack to inspect its build.
           </p>
         </div>
 
@@ -141,18 +141,18 @@ export default function ExplodedShowcase({
             <div className="exploded-toolbar">
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Move3d size={16} color="var(--accent)" />
-                <span className="mono-tag">Drag untuk putar 3D • Klik layer</span>
+                <span className="mono-tag">Drag to rotate 3D • Click a layer</span>
               </div>
 
-              <div className="exploded-color-pills" title="Preview warna pada 3D stack">
+              <div className="exploded-color-pills" title="Preview color on 3D stack">
                 <span className="mono-tag" style={{ fontSize: '0.68rem', marginRight: 2 }}>
-                  WARNA
+                  COLOR
                 </span>
                 {JACKET_COLORS.map((color) => (
                   <button
                     key={color.id}
                     type="button"
-                    aria-label={`Lihat warna ${color.name}`}
+                    aria-label={`Preview ${color.name}`}
                     className={`mini-swatch ${color.id === activeColorId ? 'active' : ''}`}
                     style={{ backgroundColor: color.palette.swatch }}
                     onClick={() => onSelectColor(color.id)}
@@ -192,7 +192,7 @@ export default function ExplodedShowcase({
                       key={layer.id}
                       role="button"
                       tabIndex={0}
-                      aria-label={`Lapisan ${layer.code}: ${layer.name}`}
+                      aria-label={`Layer ${layer.code}: ${layer.name}`}
                       className={`exploded-layer ${isFocused ? 'highlighted' : isExploded ? 'dimmed' : ''
                         }`}
                       style={{
@@ -242,7 +242,7 @@ export default function ExplodedShowcase({
 
               <div className="slider-wrap">
                 <div className="slider-header">
-                  <span>SEPARASI LAPISAN</span>
+                  <span>LAYER SEPARATION</span>
                   <span style={{ color: 'var(--accent)' }}>{explodePercent}%</span>
                 </div>
                 <input
@@ -250,7 +250,7 @@ export default function ExplodedShowcase({
                   min={0}
                   max={100}
                   value={explodePercent}
-                  aria-label="Persentase exploded view"
+                  aria-label="Exploded view separation percentage"
                   className="explode-slider"
                   onChange={(e) => setExplodeAmount(Number(e.target.value) / 100)}
                 />
@@ -260,17 +260,17 @@ export default function ExplodedShowcase({
                 type="button"
                 className="btn btn-ghost"
                 onClick={resetAngle}
-                title="Kembalikan sudut pandang 3D awal"
+                title="Reset 3D camera angle"
               >
                 <RotateCcw size={15} />
-                Reset Sudut
+                Reset View
               </button>
             </div>
           </div>
 
           {/* Right: 5-Layer List + Active Layer Inspector */}
           <div className="inspector-panel">
-            <div className="layer-list" role="tablist" aria-label="Daftar lapisan jaket">
+            <div className="layer-list" role="tablist" aria-label="Jacket layer list">
               {EXPLODED_LAYERS.map((layer) => {
                 const isActive = layer.id === activeLayerId;
                 return (
@@ -313,7 +313,7 @@ export default function ExplodedShowcase({
             <div className="layer-detail-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <span className="mono-tag" style={{ color: 'var(--accent)' }}>
-                  LAYER {activeLayer.code} // DETAIL SPESIFIKASI
+                  LAYER {activeLayer.code} // SPECIFICATIONS
                 </span>
                 <span className="mono-tag">
                   {activeLayer.metricLabel}:{' '}
@@ -364,7 +364,7 @@ export default function ExplodedShowcase({
             <div>
               <span className="section-kicker" style={{ marginBottom: 12 }}>
                 <Sparkles size={13} />
-                FITUR UTAMA MOVA
+                KEY FEATURES
               </span>
               <h3
                 style={{
@@ -374,7 +374,7 @@ export default function ExplodedShowcase({
                   lineHeight: 1.12,
                 }}
               >
-                4 Fitur Unggulan Jaket MOVA
+                4 Signature Features of MOVA
               </h3>
             </div>
           </div>

@@ -3,14 +3,14 @@ import { PRODUCT_INFO } from '../data/jackets';
 
 export default function AboutMova() {
   return (
-    <section id="tentang" className="section">
+    <section id="about" className="section">
       <div className="container">
         <div className="about-grid">
           {/* Left Column: Title, Mode Switcher Visual, Tagline Quote */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             <span className="section-kicker">
               <Sparkles size={13} />
-              APA ITU MOVA?
+              WHAT IS MOVA?
             </span>
 
             <h2 className="section-title">
@@ -74,7 +74,7 @@ export default function AboutMova() {
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div className="mono-tag">HARGA</div>
+                <div className="mono-tag">PRICE</div>
                 <div
                   style={{
                     fontFamily: 'var(--font-display)',

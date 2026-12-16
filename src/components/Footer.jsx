@@ -14,11 +14,11 @@ export default function Footer() {
           </span>
         </div>
 
-        <nav className="footer-links" aria-label="Navigasi footer">
+        <nav className="footer-links" aria-label="Footer navigation">
           <a href="#home">Home</a>
-          <a href="#tentang">Tentang</a>
-          <a href="#produk">Produk</a>
-          <a href="#warna">Warna</a>
+          <a href="#about">About</a>
+          <a href="#product">Product</a>
+          <a href="#colors">Colors</a>
           <a href="#contact">Contact</a>
         </nav>
 

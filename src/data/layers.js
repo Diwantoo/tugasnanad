@@ -4,9 +4,9 @@ export const EXPLODED_LAYERS = [
     code: '01',
     name: '2-in-1 Convertible Backpack System',
     shortName: 'Convertible Bag',
-    tagline: 'Berubah dari jaket menjadi backpack praktis',
+    tagline: 'Transforms effortlessly from a jacket into a functional backpack',
     description:
-      'Sistem kompartemen dan tali bahu terintegrasi yang memungkinkan jaket MOVA dilipat dan diubah langsung menjadi backpack fungsional—satu produk dengan dua fungsi untuk mobilitas tanpa batas.',
+      'An integrated compartment and shoulder-strap system that lets you fold and convert your MOVA jacket directly into a sleek backpack—one product with two functions for effortless mobility.',
     badges: ['2-in-1 Convertible', 'Jacket ↔ Backpack'],
     metricLabel: 'Function',
     metricValue: '2-in-1 System',
@@ -16,9 +16,9 @@ export const EXPLODED_LAYERS = [
     code: '02',
     name: 'AirFlow™ Breathable Lining',
     shortName: 'Breathable Lining',
-    tagline: 'Sirkulasi udara aktif agar tetap sejuk & nyaman',
+    tagline: 'Active air circulation to keep you cool & comfortable',
     description:
-      'Lapisan dalam berpori mikro dengan jalur sirkulasi udara di balik storm-flap horizontal, membantu menjaga tubuh tetap adem dan nyaman selama aktivitas luar ruangan.',
+      'Micro-porous inner mesh lining paired with hidden ventilation behind the horizontal storm-flap yoke, promoting steady airflow and all-day comfort during outdoor activities.',
     badges: ['Breathable Fabric', 'Air Circulation'],
     metricLabel: 'Comfort',
     metricValue: 'Active Airflow',
@@ -28,9 +28,9 @@ export const EXPLODED_LAYERS = [
     code: '03',
     name: 'Lightweight Comfort Core',
     shortName: 'Lightweight Core',
-    tagline: 'Struktur ringan & nyaman untuk gerak seharian',
+    tagline: 'Featherlight structure built for all-day movement',
     description:
-      'Material inti ultra-ringan yang mendukung fleksibilitas gerak tanpa rasa berat atau gerah, ideal untuk rutinitas sibuk, perjalanan, maupun outdoor adventure.',
+      'Ultra-lightweight core construction engineered for unrestricted movement without bulk or overheating—ideal for busy daily routines, commuting, and outdoor adventures.',
     badges: ['Lightweight', 'All-Day Mobility'],
     metricLabel: 'Feel',
     metricValue: 'Ultra-Light',
@@ -40,9 +40,9 @@ export const EXPLODED_LAYERS = [
     code: '04',
     name: 'UV-Protective Lightweight Outer Shell',
     shortName: 'UV Outer Shell',
-    tagline: 'Lapisan luar pelindung sinar UV bergaya minimalis',
+    tagline: 'Minimalist outer fabric with everyday UV protection',
     description:
-      'Kain luar ringan dengan perlindungan UV untuk membantu melindungi tubuh dari paparan sinar matahari saat beraktivitas di luar ruangan, tetap tampil clean dan modern.',
+      'Lightweight outer shell designed to help shield the body from UV exposure during outdoor activities while maintaining a clean, modern silhouette.',
     badges: ['UV Protection', 'Minimalist Finish'],
     metricLabel: 'Outdoor Shield',
     metricValue: 'UV Protection',
@@ -52,9 +52,9 @@ export const EXPLODED_LAYERS = [
     code: '05',
     name: 'Matte Zipper, Cord-Lock & MOVA Print',
     shortName: 'Hardware & Print',
-    tagline: 'Resleting matte full-zip, stopper hood & saku samping',
+    tagline: 'Full matte zipper, hood cord-lock toggles & side zip pockets',
     description:
-      'Detail hardware persis sesuai desain MOVA: resleting utama full-zip hitam matte, stopper cord-lock di kedua sisi hood, dua saku samping beresleting, manset elastis, dan print logo MOVA minimalis di dada.',
+      'Signature MOVA hardware details: full-length matte black center zipper, dual hood cord-lock toggles, two zippered side pockets, elastic ribbed cuffs, and minimalist MOVA chest branding.',
     badges: ['Full Matte Zip', 'Hood Cord-Lock'],
     metricLabel: 'Hardware Spec',
     metricValue: 'Matte Black Trim',
@@ -62,10 +62,10 @@ export const EXPLODED_LAYERS = [
 ];
 
 export const TECHNICAL_SPECS = [
-  { label: 'Convertible', value: '2-in-1', detail: 'Jaket yang berubah jadi backpack' },
-  { label: 'Outdoor Guard', value: 'UV Shield', detail: 'Bantu lindungi dari paparan UV' },
-  { label: 'Comfort Material', value: 'Lightweight', detail: 'Ringan & breathable seharian' },
-  { label: 'Harga Resmi', value: 'Rp 299K', detail: 'Satu produk dengan dua fungsi' },
+  { label: 'Convertible', value: '2-in-1', detail: 'Jacket that transforms into a backpack' },
+  { label: 'Outdoor Guard', value: 'UV Shield', detail: 'Helps protect against UV exposure' },
+  { label: 'Comfort Material', value: 'Lightweight', detail: 'Light & breathable all day long' },
+  { label: 'Official Price', value: 'Rp 299K', detail: 'One product with two functions' },
 ];
 
 export const PRODUCT_ADVANTAGES = [

@@ -7,6 +7,6 @@ export const CONTACT_INFO = {
   email: 'hello@mova.id',
   emailHref: 'mailto:hello@mova.id',
   location: 'Bandung, Indonesia',
-  hours: 'Senin–Sabtu, 09.00–21.00 WIB',
+  hours: 'Mon–Sat, 09:00–21:00 WIB',
   note: '',
 };
