@@ -195,7 +195,7 @@ export default function ContactSection({
                       id="mova-name"
                       type="text"
                       className="form-input"
-                      placeholder="e.g. Nadia Putri"
+                      placeholder="e.g. Nick A.J"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
