@@ -1,7 +1,57 @@
-import { ArrowLeftRight, Backpack, Shirt, Sparkles } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  ArrowLeftRight,
+  Backpack,
+  Pause,
+  Play,
+  Shirt,
+  Sparkles,
+} from 'lucide-react';
 import { PRODUCT_INFO } from '../data/jackets';
 
+const TRANSFORM_STAGES = [
+  { id: 0, code: '01', label: 'Open & Find Inner Zip', seek: 0.2 },
+  { id: 1, code: '02', label: 'Tuck Into Inner Zip', seek: 3.7 },
+  { id: 2, code: '03', label: 'Becomes a Backpack', seek: 7.2 },
+];
+
 export default function AboutMova() {
+  const videoRef = useRef(null);
+  const [activeStage, setActiveStage] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const handleTimeUpdate = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const t = vid.currentTime;
+    const stageIdx = Math.min(2, Math.floor(t / 3.5));
+    if (stageIdx !== activeStage) {
+      setActiveStage(stageIdx);
+    }
+  };
+
+  const handleSelectStage = (stage) => {
+    setActiveStage(stage.id);
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = stage.seek;
+    }
+  };
+
+  const togglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => { });
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const currentStage = TRANSFORM_STAGES[activeStage] || TRANSFORM_STAGES[0];
+
   return (
     <section id="about" className="section">
       <div className="container">
@@ -87,6 +137,68 @@ export default function AboutMova() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 2-in-1 Transformation Video Demo */}
+        <div className="transform-showcase-card">
+          <div className="transform-header">
+            <div>
+              <span className="mono-tag" style={{ color: 'var(--accent)' }}>
+                LIVE TRANSFORMATION // JACKET → BACKPACK
+              </span>
+              <h3
+                style={{
+                  margin: '6px 0 0',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.35rem, 2.5vw, 1.75rem)',
+                }}
+              >
+                See How MOVA Transforms in Seconds
+              </h3>
+            </div>
+
+            <button type="button" className="btn btn-ghost" onClick={togglePlay}>
+              {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+              {isPlaying ? 'Pause Demo' : 'Play Demo'}
+            </button>
+          </div>
+
+          <div className="transform-video-frame">
+            <video
+              ref={videoRef}
+              src="/media/mova-transform.mp4?v=4"
+              poster="/media/mova-transform-poster.jpg?v=4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              onTimeUpdate={handleTimeUpdate}
+              className="transform-video"
+            />
+            <span className="transform-stage-badge">
+              <strong>{currentStage.code}</strong>
+              <span>{currentStage.label}</span>
+            </span>
+          </div>
+
+          <div className="transform-steps-grid" role="tablist" aria-label="Transformation stages">
+            {TRANSFORM_STAGES.map((stage) => {
+              const isActive = activeStage === stage.id;
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`transform-step-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => handleSelectStage(stage)}
+                >
+                  <span className="feature-number">{stage.code}</span>
+                  <span>{stage.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

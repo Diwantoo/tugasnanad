@@ -31,7 +31,19 @@ const ICON_MAP = {
   Sun,
 };
 
-const DEFAULT_ROTATION = { x: 16, y: -26 };
+const CAMERA_OPTIONS = [
+  { id: 'isometric', label: '3D Angle', rot: { x: 16, y: -32 } },
+  { id: 'side', label: 'Side', rot: { x: 6, y: -74 } },
+  { id: 'front', label: 'Front', rot: { x: 4, y: 0 } },
+  { id: 'back', label: 'Back', rot: { x: 12, y: 180 } },
+];
+
+const DEFAULT_ROTATION = CAMERA_OPTIONS[0].rot;
+
+function shortestAngleTarget(currentY, targetY) {
+  const delta = (((targetY - currentY) % 360) + 540) % 360 - 180;
+  return Number((currentY + delta).toFixed(1));
+}
 
 export default function ExplodedShowcase({
   activeColorId,
@@ -41,10 +53,14 @@ export default function ExplodedShowcase({
   const sectionRef = useRef(null);
   const hasAutoExplodedRef = useRef(false);
   const dragRef = useRef(null);
+  const movedRef = useRef(0);
+  const velRef = useRef({ vx: 0, vy: 0 });
+  const momentumRafRef = useRef(0);
 
   const [explodeAmount, setExplodeAmount] = useState(0);
   const [activeLayerId, setActiveLayerId] = useState(4);
   const [rotation, setRotation] = useState(DEFAULT_ROTATION);
+  const [cameraPreset, setCameraPreset] = useState('isometric');
   const [isDragging, setIsDragging] = useState(false);
 
   const activeJacket =
@@ -52,6 +68,15 @@ export default function ExplodedShowcase({
   const activeLayer =
     EXPLODED_LAYERS.find((layer) => layer.id === activeLayerId) ||
     EXPLODED_LAYERS[3];
+
+  const stopMomentum = () => {
+    if (momentumRafRef.current) {
+      cancelAnimationFrame(momentumRafRef.current);
+      momentumRafRef.current = 0;
+    }
+  };
+
+  useEffect(() => () => stopMomentum(), []);
 
   // Auto-explode smoothly on first scroll into view
   useEffect(() => {
@@ -63,7 +88,7 @@ export default function ExplodedShowcase({
         entries.forEach((entry) => {
           if (entry.isIntersecting && !hasAutoExplodedRef.current) {
             hasAutoExplodedRef.current = true;
-            setExplodeAmount(0.75);
+            setExplodeAmount(0.78);
           }
         });
       },
@@ -74,7 +99,7 @@ export default function ExplodedShowcase({
     return () => observer.disconnect();
   }, []);
 
-  // Triggered when user clicks "Explode View" CTA in Navbar or Hero
+  // Triggered when user clicks "Exploded View" icon in Navbar
   useEffect(() => {
     if (explodeSignal > 0) {
       hasAutoExplodedRef.current = true;
@@ -86,34 +111,81 @@ export default function ExplodedShowcase({
     setExplodeAmount((prev) => (prev > 0.25 ? 0 : 0.85));
   };
 
+  const applyCameraPreset = (presetId) => {
+    const opt = CAMERA_OPTIONS.find((item) => item.id === presetId) || CAMERA_OPTIONS[0];
+    stopMomentum();
+    setCameraPreset(opt.id);
+    setRotation((prev) => ({
+      x: opt.rot.x,
+      y: shortestAngleTarget(prev.y, opt.rot.y),
+    }));
+  };
+
+  const resetAngle = () => {
+    applyCameraPreset('isometric');
+  };
+
   const handlePointerDown = (event) => {
     if (event.target.closest('button')) return;
+    stopMomentum();
+    movedRef.current = 0;
+    velRef.current = { vx: 0, vy: 0 };
     setIsDragging(true);
     dragRef.current = {
-      startX: event.clientX,
-      startY: event.clientY,
-      baseX: rotation.x,
-      baseY: rotation.y,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      curX: rotation.x,
+      curY: rotation.y,
     };
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
   const handlePointerMove = (event) => {
     if (!isDragging || !dragRef.current) return;
-    const dx = event.clientX - dragRef.current.startX;
-    const dy = event.clientY - dragRef.current.startY;
-    const nextY = Math.max(-55, Math.min(55, dragRef.current.baseY + dx * 0.35));
-    const nextX = Math.max(-10, Math.min(45, dragRef.current.baseX - dy * 0.28));
-    setRotation({ x: Number(nextX.toFixed(1)), y: Number(nextY.toFixed(1)) });
+    const dx = event.clientX - dragRef.current.lastX;
+    const dy = event.clientY - dragRef.current.lastY;
+    movedRef.current += Math.hypot(dx, dy);
+
+    const stepY = dx * 0.42;
+    const stepX = -dy * 0.34;
+    const nextY = Number((dragRef.current.curY + stepY).toFixed(2));
+    const nextX = Number(Math.max(-60, Math.min(60, dragRef.current.curX + stepX)).toFixed(2));
+
+    dragRef.current.lastX = event.clientX;
+    dragRef.current.lastY = event.clientY;
+    dragRef.current.curX = nextX;
+    dragRef.current.curY = nextY;
+
+    velRef.current = {
+      vx: velRef.current.vx * 0.4 + stepX * 0.6,
+      vy: velRef.current.vy * 0.4 + stepY * 0.6,
+    };
+    setCameraPreset('');
+    setRotation({ x: nextX, y: nextY });
   };
 
   const handlePointerUp = () => {
+    if (!isDragging) return;
     setIsDragging(false);
     dragRef.current = null;
-  };
 
-  const resetAngle = () => {
-    setRotation(DEFAULT_ROTATION);
+    let { vx, vy } = velRef.current;
+    if (Math.hypot(vx, vy) < 0.25) return;
+
+    const tick = () => {
+      vx *= 0.91;
+      vy *= 0.91;
+      if (Math.hypot(vx, vy) < 0.05) {
+        momentumRafRef.current = 0;
+        return;
+      }
+      setRotation((prev) => ({
+        x: Number(Math.max(-60, Math.min(60, prev.x + vx)).toFixed(2)),
+        y: Number((prev.y + vy).toFixed(2)),
+      }));
+      momentumRafRef.current = requestAnimationFrame(tick);
+    };
+    momentumRafRef.current = requestAnimationFrame(tick);
   };
 
   const explodePercent = Math.round(explodeAmount * 100);
@@ -131,33 +203,48 @@ export default function ExplodedShowcase({
           </h2>
           <p className="section-subtitle">
             Every MOVA jacket is engineered with five functional layers working in harmony.
-            Drag to rotate, slide to separate, or click any layer on the 3D stack to inspect its build.
+            Drag freely to orbit 360° around the stack, switch camera presets, or click any layer to inspect its build.
           </p>
         </div>
 
         <div className="exploded-layout">
-          {/* Left: Interactive 3D Exploded Viewport */}
+          {/* Left: Interactive 360° Rotatable 3D Exploded Viewport */}
           <div className="exploded-viewport-card">
             <div className="exploded-toolbar">
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Move3d size={16} color="var(--accent)" />
-                <span className="mono-tag">Drag to rotate 3D • Click a layer</span>
+                <span className="mono-tag">Drag 360° Orbit • Click a layer</span>
               </div>
 
-              <div className="exploded-color-pills" title="Preview color on 3D stack">
-                <span className="mono-tag" style={{ fontSize: '0.68rem', marginRight: 2 }}>
-                  COLOR
-                </span>
-                {JACKET_COLORS.map((color) => (
-                  <button
-                    key={color.id}
-                    type="button"
-                    aria-label={`Preview ${color.name}`}
-                    className={`mini-swatch ${color.id === activeColorId ? 'active' : ''}`}
-                    style={{ backgroundColor: color.palette.swatch }}
-                    onClick={() => onSelectColor(color.id)}
-                  />
-                ))}
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                <div className="camera-preset-group" role="group" aria-label="Camera angles">
+                  {CAMERA_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`camera-preset-btn ${cameraPreset === opt.id ? 'active' : ''}`}
+                      onClick={() => applyCameraPreset(opt.id)}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="exploded-color-pills" title="Preview color on 3D stack">
+                  <span className="mono-tag" style={{ fontSize: '0.68rem', marginRight: 2 }}>
+                    COLOR
+                  </span>
+                  {JACKET_COLORS.map((color) => (
+                    <button
+                      key={color.id}
+                      type="button"
+                      aria-label={`Preview ${color.name}`}
+                      className={`mini-swatch ${color.id === activeColorId ? 'active' : ''}`}
+                      style={{ backgroundColor: color.palette.swatch }}
+                      onClick={() => onSelectColor(color.id)}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -174,16 +261,18 @@ export default function ExplodedShowcase({
                   transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
                 }}
               >
+                <div className="exploded-floor-ring" />
                 <div
                   className="exploded-rail"
-                  style={{ opacity: explodeAmount > 0.12 ? 0.85 : 0 }}
+                  style={{
+                    opacity: explodeAmount > 0.12 ? 0.85 : 0,
+                    transform: `translate(-50%, -50%) rotateX(90deg) scaleY(${Math.max(0.15, explodeAmount)})`,
+                  }}
                 />
 
                 {EXPLODED_LAYERS.map((layer, index) => {
                   const centered = index - 2; // -2 .. +2
-                  const zOffset = centered * 64 * explodeAmount;
-                  const xOffset = centered * 24 * explodeAmount;
-                  const yOffset = centered * -10 * explodeAmount;
+                  const zOffset = centered * 72 * explodeAmount;
                   const isFocused = activeLayerId === layer.id;
                   const isExploded = explodeAmount > 0.12;
 
@@ -193,14 +282,18 @@ export default function ExplodedShowcase({
                       role="button"
                       tabIndex={0}
                       aria-label={`Layer ${layer.code}: ${layer.name}`}
-                      className={`exploded-layer ${isFocused ? 'highlighted' : isExploded ? 'dimmed' : ''
-                        }`}
+                      className={`exploded-layer ${
+                        isFocused ? 'highlighted' : isExploded ? 'dimmed' : ''
+                      }`}
                       style={{
-                        transform: `translate3d(${xOffset}px, ${yOffset}px, ${zOffset}px) scale(${isFocused && isExploded ? 1.03 : 1
-                          })`,
-                        zIndex: index + 1,
+                        transform: `translate3d(0px, 0px, ${zOffset}px) scale(${
+                          isFocused && isExploded ? 1.03 : 1
+                        })`,
                       }}
-                      onClick={() => setActiveLayerId(layer.id)}
+                      onClick={() => {
+                        if (movedRef.current > 6) return;
+                        setActiveLayerId(layer.id);
+                      }}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
@@ -283,7 +376,7 @@ export default function ExplodedShowcase({
                     onClick={() => {
                       setActiveLayerId(layer.id);
                       if (explodeAmount < 0.35) {
-                        setExplodeAmount(0.75);
+                        setExplodeAmount(0.78);
                       }
                     }}
                   >
@@ -358,7 +451,7 @@ export default function ExplodedShowcase({
           ))}
         </div>
 
-        {/* Keunggulan MOVA.ID Bento Grid */}
+        {/* Key Features Bento Grid */}
         <div className="advantages-block">
           <div className="advantages-heading">
             <div>
