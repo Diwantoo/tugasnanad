@@ -1,14 +1,16 @@
+import movaLogoDark from '../assets/mova-logo-dark.png';
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <span className="brand-logo" style={{ fontSize: '1.15rem' }}>
-            <span className="brand-dot" />
-            MOVA.ID
+            <img src={movaLogoDark} alt="MOVA.ID Logo" className="footer-logo-img" />
+            <span>MOVA.ID</span>
           </span>
           <span style={{ color: 'var(--muted)', fontSize: '0.84rem' }}>
-            Urban Technical Apparel — Engineered for Every Move.
+            One Product, Two Functions. Endless Possibilities.
           </span>
         </div>
 

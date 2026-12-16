@@ -89,6 +89,28 @@ export default function ColorGallery({
               )}
             </div>
 
+            <div className="stage-color-switcher" role="radiogroup" aria-label="Pilih warna jaket cepat">
+              {JACKET_COLORS.map((color) => {
+                const isActive = color.id === activeJacket.id;
+                return (
+                  <button
+                    key={color.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isActive}
+                    className={`stage-color-pill ${isActive ? 'active' : ''}`}
+                    onClick={() => onSelectColor(color.id)}
+                  >
+                    <span
+                      className="stage-color-dot"
+                      style={{ backgroundColor: color.palette.swatch }}
+                    />
+                    <span>{color.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="color-stage-footer">
               <span className="mono-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <Package size={14} color="var(--accent)" />

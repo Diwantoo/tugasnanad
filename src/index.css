@@ -212,6 +212,20 @@ img {
   letter-spacing: 0.04em;
 }
 
+.brand-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .brand-dot {
   width: 10px;
   height: 10px;
@@ -1058,6 +1072,56 @@ img {
   transform: scale(1.03);
 }
 
+.stage-color-switcher {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0 14px;
+}
+
+.stage-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.stage-color-pill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.stage-color-pill.active {
+  background: #1c1814;
+  color: #fbf8f2;
+  border-color: #1c1814;
+  box-shadow: 0 6px 16px rgba(28, 24, 20, 0.18);
+}
+
+.stage-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(28, 24, 20, 0.25);
+  flex-shrink: 0;
+}
+
+.stage-color-pill.active .stage-color-dot {
+  border-color: rgba(251, 248, 242, 0.65);
+}
+
 .color-stage-footer {
   position: relative;
   z-index: 2;
@@ -1403,5 +1467,19 @@ img {
   .form-grid,
   .color-thumb-strip {
     grid-template-columns: 1fr;
+  }
+
+  .color-stage-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .color-jacket-img {
+    max-height: 290px;
+  }
+
+  .stage-color-pill {
+    padding: 7px 12px;
+    font-size: 0.78rem;
   }
 }

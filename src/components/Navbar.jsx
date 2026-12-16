@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Layers, Menu, ShoppingBag, X } from 'lucide-react';
+import movaLogoDark from '../assets/mova-logo-dark.png';
+import movaLogoLight from '../assets/mova-logo-light.png';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -58,7 +60,11 @@ export default function Navbar({ onQuickExplode }) {
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a href="#home" className="brand-logo" aria-label="MOVA.ID Home">
-          <span className="brand-dot" />
+          <img
+            src={isScrolled ? movaLogoDark : movaLogoLight}
+            alt="MOVA.ID Logo"
+            className="brand-logo-img"
+          />
           <span>MOVA.ID</span>
         </a>
 
